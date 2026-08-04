@@ -6,8 +6,8 @@ class Payment(models.Model):
 
     id = models.UUIDField(primary_key = True, default=uuid.uuid4, editable=False)
 
-    idempotencya_key = models.CharField(max_length=255, unique=True)
-
+    idempotency_key = models.CharField(max_length=255, unique=True)
+    
     amount = models.DecimalField(max_digits= 10, decimal_places = 2)
 
     currency = models.CharField(max_length=10)
