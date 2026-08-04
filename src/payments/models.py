@@ -4,7 +4,7 @@ import uuid
 # Create your models here.
 class Payment(models.Model):
 
-    id = models.UUIDFields(primary_key = True, default=uuid.uuid4, editable=false)
+    id = models.UUIDField(primary_key = True, default=uuid.uuid4, editable=False)
 
     idempotencya_key = models.CharField(max_length=255, unique=True)
 
@@ -14,7 +14,7 @@ class Payment(models.Model):
 
     customer_id = models.CharField(max_length=10)
 
-    ip_address = models.GenericIPAddressField1
+    ip_address = models.GenericIPAddressField()
 
     device_id = models.CharField(max_length=255)
 
@@ -24,4 +24,3 @@ class Payment(models.Model):
 
     processed_at = models.DateTimeField(null= True, blank=True)
 
-    
